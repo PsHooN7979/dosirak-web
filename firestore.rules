@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// 앱에 로그인 기능이 없어 누구나 읽기/쓰기 가능하도록 공개합니다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
